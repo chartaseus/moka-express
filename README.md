@@ -7,7 +7,7 @@ A server built using Express to run Moka, a small wiki engine contained in a sin
 Open the `.env` file and add your own secret variables:
 
 * Variable name: `SECRET`, Value: I recommend to generate a random long string as the value. This will be used to generate session data. If you change this value, it will invalidate all existing sessions (aka log you out everywhere). [Learn more](https://expressjs.com/en/resources/middleware/session.html#secret)
-* Variable name: `PASSWORD`, Value: 
+* Variable name: `PASSWORD`, Value: a password of your choosing. You will enter this to the login form to be able to publish via the Moka editor.
 
 ## Your Project
 

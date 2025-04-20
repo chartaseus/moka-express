@@ -24,7 +24,10 @@ app.set("trust proxy", 4);
 app.use(
   session({
     secret: process.env.SECRET,
-    cookie: { maxAge: 86400 * 1000, secure: true },
+    cookie: {
+      maxAge: 7 * 24 * 60 * 60 * 1000, // logged in for 7 days
+      secure: true,
+    },
     saveUninitialized: false,
     resave: false,
     store,
