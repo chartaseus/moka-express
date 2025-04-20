@@ -13,10 +13,9 @@ const fs = require("fs");
 const session = require("express-session");
 const FileStore = require("session-file-store")(session);
 const fileStoreOptions = {
-  path: __dirname + "/.data/sessions", 
+  path: __dirname + "/.data/sessions", // saves session data to .data directory so they're private and not copied over on remixes
 };
 const store = new FileStore(fileStoreOptions);
-const { nanoid } = require("nanoid");
 
 // http://expressjs.com/en/starter/static-files.html
 app.use(express.static(__dirname + "/public"));
@@ -29,16 +28,15 @@ app.use(
     saveUninitialized: false,
     resave: false,
     store,
-    genid: () => nanoid(),
   })
 );
 
-app.get("/pintu", (req, res) => {
+app.get("/login", (req, res) => {
   if (req.session.authenticated) {
     return res.redirect("/");
   }
 
-  res.sendFile(__dirname + "/auth/pintu.html")
+  res.sendFile(__dirname + "/auth/login.html")
 });
 
 // somehow needs these two functions to parse username & password from pintu.html

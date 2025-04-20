@@ -1,7 +1,7 @@
 {
   "name": "moka-express",
   "version": "0.0.1",
-  "description": "A simple Node app built on Express to run Moka.",
+  "description": "A simple server built on Express to run Moka.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
