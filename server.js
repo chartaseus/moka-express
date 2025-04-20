@@ -18,9 +18,6 @@ const fileStoreOptions = {
 };
 const store = new FileStore(fileStoreOptions);
 
-// http://expressjs.com/en/starter/static-files.html
-// app.use(express.static(__dirname + "/public"));
-
 app.set("trust proxy", 4);
 app.use(
   session({
@@ -73,7 +70,7 @@ app.post("/", checkAuth, upload.none(), (req, res) => {
   const writable = fs.createWriteStream(__dirname + "/views/moka.html");
   try {
     writable.write(req.body.file);
-    writable.end(() => console.log("New edits saved!"));
+    writable.end(() => console.log("New edits have been saved"));
     res.end();
   } catch (error) {
     console.log("Error writing file");
