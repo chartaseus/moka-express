@@ -19,7 +19,7 @@ const fileStoreOptions = {
 const store = new FileStore(fileStoreOptions);
 
 // http://expressjs.com/en/starter/static-files.html
-app.use(express.static(__dirname + "/public"));
+// app.use(express.static(__dirname + "/public"));
 
 app.set("trust proxy", 4);
 app.use(
@@ -36,6 +36,8 @@ app.use(
 );
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+
+app.get("/", (req, res) => res.sendFile(__dirname + "/moka.html"));
 
 app.get("/login", (req, res) => {
   if (req.session.authenticated) {
