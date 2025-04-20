@@ -34,6 +34,8 @@ app.use(
     store,
   })
 );
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 
 app.get("/login", (req, res) => {
   if (req.session.authenticated) {
@@ -42,9 +44,6 @@ app.get("/login", (req, res) => {
 
   res.sendFile(__dirname + "/auth/login.html");
 });
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
 
 app.post("/login", (req, res, next) => {
   const { password } = req.body;
@@ -69,23 +68,13 @@ app.post("/login", (req, res, next) => {
 });
 
 app.post("/", checkAuth, upload.none(), (req, res) => {
-  console.log("creating writable");
   const writable = fs.createWriteStream(__dirname + "/public/index.html");
   try {
-    // this error is called asynchronously, couldn't make this work yet
-    // it prints to console but can't send response
-    // writable.on("error", (error) => {
-    //   console.log("writable error event emitted");
-    //   res.status(500).end();
-    // });
-
-    console.log("writing...");
     writable.write(req.body.file);
-    writable.end(() => console.log("done!"));
+    writable.end(() => console.log("New edits saved!"));
     res.end();
   } catch (error) {
-    // only catching synchronous errors for now
-    console.log("oopsie!");
+    console.log("Error writing file");
     res.status(500).end();
   }
 });
