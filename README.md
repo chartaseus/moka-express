@@ -1,6 +1,6 @@
 # moka-express
 
-A server that serves a webpage, its resources, and some data
+A server built using Express to run Moka, a small wiki engine contained in a single file. Moka is made by m15o, originally hosted at [moka.pub](https://moka.pub). I made this server so I can host it myself. You can remix this project to have your own server to run Moka.
 
 ## Your Project
 
