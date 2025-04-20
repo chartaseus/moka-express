@@ -37,14 +37,14 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-app.get("/", (req, res) => res.sendFile(__dirname + "/moka.html"));
+app.get("/", (req, res) => res.sendFile(__dirname + "/views/moka.html"));
 
 app.get("/login", (req, res) => {
   if (req.session.authenticated) {
     return res.redirect("/");
   }
 
-  res.sendFile(__dirname + "/auth/login.html");
+  res.sendFile(__dirname + "/views/login.html");
 });
 
 app.post("/login", (req, res, next) => {
@@ -70,7 +70,7 @@ app.post("/login", (req, res, next) => {
 });
 
 app.post("/", checkAuth, upload.none(), (req, res) => {
-  const writable = fs.createWriteStream(__dirname + "/public/index.html");
+  const writable = fs.createWriteStream(__dirname + "/views/moka.html");
   try {
     writable.write(req.body.file);
     writable.end(() => console.log("New edits saved!"));
