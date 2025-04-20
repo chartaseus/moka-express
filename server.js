@@ -13,7 +13,8 @@ const fs = require("fs");
 const session = require("express-session");
 const FileStore = require("session-file-store")(session);
 const fileStoreOptions = {
-  path: __dirname + "/.data/sessions", // saves session data to .data directory so they're private and not copied over on remixes
+  // saves session data to .data directory so they're private and not copied over on remixes
+  path: __dirname + "/.data/sessions",
 };
 const store = new FileStore(fileStoreOptions);
 
@@ -39,7 +40,7 @@ app.get("/login", (req, res) => {
     return res.redirect("/");
   }
 
-  res.sendFile(__dirname + "/auth/login.html")
+  res.sendFile(__dirname + "/auth/login.html");
 });
 
 app.use(express.json());
