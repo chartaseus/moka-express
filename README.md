@@ -2,6 +2,12 @@
 
 A server built using Express to run Moka, a small wiki engine contained in a single file. Moka is made by m15o, originally hosted at [moka.pub](https://moka.pub). I made this server so I can host it myself. You can remix this project to have your own server to run Moka.
 
+# Setup Instruction
+
+Open the `.env` file and add your own secret variables:
+
+* Variable name: `SECRET`, Value: I recommend to generate a random long string as the value. 
+
 ## Your Project
 
 On the front-end,
