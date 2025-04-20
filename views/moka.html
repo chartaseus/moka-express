@@ -39,33 +39,6 @@ SOFTWARE.
             background: #b9ffcf;
             padding: 10px;
         }
-
-        .btn--remix {
-            font-family: HK Grotesk;
-            padding: 0.75rem 1rem;
-            font-size: 1.1rem;
-            line-height: 1rem;
-            font-weight: 500;
-            height: 2.75rem;
-            align-items: center;
-            cursor: pointer;
-            background: #FFFFFF;
-            border: 1px solid #000000;
-            box-sizing: border-box;
-            border-radius: 4px;
-            text-decoration: none;
-            color: #000;
-            white-space: nowrap;
-            margin-left: auto;
-        }
-
-        .btn--remix img {
-            margin-right: 0.5rem;
-        }
-
-        .btn--remix:hover {
-            background-color: #D0FFF1;
-        }
     </style>
     <style id="css-editor">
         html, body, #edit, .column, textarea, table, td {
@@ -229,12 +202,11 @@ SOFTWARE.
             </nav>
         </header>
         {page}
+      <div class="glitchButton" style="position:fixed;top:20px;right:20px;"></div>
         <footer>
             <p><button onclick="edit()">edit</button></p>
-          <a class="btn--remix" target="_top" href="https://glitch.com/edit/#!/remix/glitch-hello-eleventy">
-        <img src="https://cdn.glitch.com/605e2a51-d45f-4d87-a285-9410ad350515%2FLogo_Color.svg?v=1618199565140" alt="" /> 
-        Remix on Glitch
-        </a>
+            
+            <script src="https://button.glitch.me/button.js"></script>
         </footer>
     </template>
     <template id="tpl-entry">
