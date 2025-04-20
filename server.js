@@ -39,11 +39,10 @@ app.get("/login", (req, res) => {
   res.sendFile(__dirname + "/auth/login.html")
 });
 
-// somehow needs these two functions to parse username & password from pintu.html
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-app.post("/masuk", (req, res, next) => {
+app.post("/login", (req, res, next) => {
   const { password } = req.body;
 
   req.session.regenerate((err) => {
