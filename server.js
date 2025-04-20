@@ -20,7 +20,7 @@ const store = new FileStore(fileStoreOptions);
 // http://expressjs.com/en/starter/static-files.html
 app.use(express.static(__dirname + "/public"));
 
-app.set("trust proxy", 4); // trust my IP
+app.set("trust proxy", 4);
 app.use(
   session({
     secret: process.env.SECRET,
