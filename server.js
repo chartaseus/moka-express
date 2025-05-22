@@ -48,18 +48,14 @@ app.post("/login", (req, res, next) => {
   const { password } = req.body;
 
   req.session.regenerate((err) => {
-    if (err) {
-      next(err);
-    }
+    if (err) return next(err);
 
     if (password === process.env.PASSWORD) {
       req.session.authenticated = true;
     }
 
     req.session.save((saveErr) => {
-      if (saveErr) {
-        return next(saveErr);
-      }
+      if (saveErr) return next(saveErr);
 
       return res.redirect("/");
     });
