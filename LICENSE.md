@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2025 Fossil, Cute
+Copyright (c) 2025 chartaseus
 
 Copyright (c) m15o
 
