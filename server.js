@@ -1,6 +1,7 @@
 // server.js
 // where your node app starts
 
+require("dotenv").config();
 const express = require("express");
 const app = express();
 
