@@ -25,7 +25,7 @@ app.use(
     secret: process.env.SECRET,
     cookie: {
       maxAge: 7 * 24 * 60 * 60 * 1000, // logged in for 7 days
-      secure: true,
+      secure: true, // comment this out if you're running on localhost
     },
     saveUninitialized: false,
     resave: false,
