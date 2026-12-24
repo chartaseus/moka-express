@@ -1,28 +1,25 @@
 {
   "name": "moka-express",
-  "version": "0.0.1",
-  "description": "A simple server built on Express to run Moka.",
-  "main": "server.js",
+  "module": "server.ts",
+  "type": "module",
+  "private": true,
   "scripts": {
-    "start": "node server.js"
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
   },
   "dependencies": {
-    "dotenv": "^17.2.3",
-    "express": "^4.21.2",
-    "express-session": "^1.18.1",
-    "multer": "^1.4.5-lts.1",
-    "session-file-store": "^1.5.0"
-  },
-  "engines": {
-    "node": "16.x"
-  },
-  "repository": {
-    "url": "https://glitch.com/edit/#!/moka-express"
-  },
-  "license": "MIT",
-  "keywords": [
-    "node",
-    "glitch",
-    "express"
-  ]
+    "@types/express-session": "^1.19.0",
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "memorystore": "^1.6.9",
+    "multer": "^2.5.0"
+  }
 }
