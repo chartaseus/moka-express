@@ -46,7 +46,6 @@ app.post("/", checkAuth, upload.none(), async (req, res) => {
   try {
     await Bun.write(path, req.body.file);
     console.log("New edits have been saved");
-    res.end();
   } catch {
     console.log("Error writing file");
     res.status(500).end();
