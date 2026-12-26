@@ -39,11 +39,16 @@ app.use(
 );
 app.use(express.urlencoded());
 
-app.get("/", (req, res) =>
-  res.sendFile(`${__dirname}/data/moka.html`, (_err) =>
-    res.sendFile(`${__dirname}/views/moka.html`),
-  ),
-);
+app.get("/", async (req, res) => {
+  const mokaInData = `${__dirname}/data/moka.html`;
+  const dataExists = await Bun.file(mokaInData).exists();
+
+  if (dataExists) {
+    res.sendFile(mokaInData);
+  } else {
+    res.sendFile(`${__dirname}/views/moka.html`);
+  }
+});
 
 app.post("/", checkAuth, upload.none(), async (req, res) => {
   const path = Bun.file(`${__dirname}/data/moka.html`);
