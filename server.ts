@@ -39,10 +39,14 @@ app.use(
 );
 app.use(express.urlencoded());
 
-app.get("/", (req, res) => res.sendFile(`${__dirname}/views/moka.html`));
+app.get("/", (req, res) =>
+  res.sendFile(`${__dirname}/data/moka.html`, (_err) =>
+    res.sendFile(`${__dirname}/views/moka.html`),
+  ),
+);
 
 app.post("/", checkAuth, upload.none(), async (req, res) => {
-  const path = Bun.file(`${__dirname}/views/moka.html`);
+  const path = Bun.file(`${__dirname}/data/moka.html`);
   try {
     await Bun.write(path, req.body.file);
     console.log("New edits have been saved");
